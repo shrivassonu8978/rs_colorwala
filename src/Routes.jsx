@@ -16,12 +16,12 @@ const Routes = () => {
       <ScrollToTop />
       <RouterRoutes>
         {/* Define your route here */}
-        <Route path="/" element={<AboutRSColorwala />} />
+        <Route path="/" element={<Homepage />} />
+        <Route path="/homepage" element={<Homepage />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about-rs-colorwala" element={<AboutRSColorwala />} />
         <Route path="/services-overview" element={<ServicesOverview />} />
         <Route path="/color-consultation" element={<ColorConsultation />} />
-        <Route path="/homepage" element={<Homepage />} />
         <Route path="*" element={<NotFound />} />
       </RouterRoutes>
       </ErrorBoundary>

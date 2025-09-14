@@ -1,17 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import ServiceHero from './components/ServiceHero';
-import ServiceFilter from './components/ServiceFilter';
 import ServiceCard from './components/ServiceCard';
-import ProcessSection from './components/ProcessSection';
-import QualityGuarantee from './components/QualityGuarantee';
 import Icon from '../../components/AppIcon';
 
 
 const ServicesOverview = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
 
   const services = [
     {
@@ -33,31 +29,9 @@ const ServicesOverview = () => {
         "Furniture protection and complete cleanup",
         "5-year warranty on workmanship"
       ],
-      filters: ['all', 'residential', 'interior']
     },
     {
       id: 2,
-      category: "Exterior Painting",
-      title: "Exterior Painting & Weather Protection",
-      description: "Enhance your home\'s curb appeal and protect your investment with our professional exterior painting services. We use weather-resistant coatings and proven techniques to ensure lasting beauty and protection against the elements.",
-      image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      imageAlt: "Beautiful home exterior with fresh professional paint",
-      icon: "TreePine",
-      badge: "Weather Resistant",
-      pricing: "$4,500",
-      timeline: "5-7 Days",
-      stat: { value: "150+", label: "Homes Painted" },
-      features: [
-        "Power washing and comprehensive surface preparation",
-        "Weather-resistant premium exterior coatings",
-        "Trim, siding, and architectural detail painting",
-        "Deck and fence staining services",
-        "10-year warranty on exterior finishes"
-      ],
-      filters: ['all', 'residential', 'exterior']
-    },
-    {
-      id: 3,
       category: "Commercial Services",
       title: "Commercial Painting & Maintenance",
       description: "Professional commercial painting services designed to minimize business disruption while maximizing visual impact. We work around your schedule to deliver exceptional results that enhance your professional environment.",
@@ -75,38 +49,30 @@ const ServicesOverview = () => {
         "Ongoing maintenance programs available",
         "Comprehensive insurance and bonding"
       ],
-      filters: ['all', 'commercial', 'interior', 'exterior']
     },
     {
-      id: 4,
-      category: "Color Consultation",
-      title: "Professional Color Consultation",
-      description: "Take the guesswork out of color selection with our expert consultation services. Our color specialists analyze your space, lighting, and lifestyle to create the perfect palette that enhances your environment.",
-      image: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      imageAlt: "Color consultant showing paint samples to homeowner",
-      icon: "Palette",
-      badge: "Expert Guidance",
-      pricing: "$150",
-      timeline: "2 Hours",
-      stat: { value: "500+", label: "Consultations" },
+      id: 3,
+      category: "Wood Painting",
+      title: "Wood Painting - Glossy & Matte Finishes",
+      description: "Specialized wood painting services with both glossy and matte finish options. Perfect for furniture, cabinets, doors, and trim work. We use premium wood-specific paints and stains to enhance the natural beauty of wood while providing lasting protection.",
+      image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      imageAlt: "Beautiful wood furniture with professional paint finish",
+      icon: "TreePine",
+      badge: "Wood Specialist",
+      pricing: "$1,200",
+      timeline: "2-4 Days",
+      stat: { value: "200+", label: "Wood Projects" },
       features: [
-        "Comprehensive color psychology analysis",
-        "Lighting assessment and recommendations",
-        "Custom color palette creation",
-        "Paint sample coordination and testing",
-        "Detailed color specification documentation"
+        "Glossy finish for high-shine, easy-to-clean surfaces",
+        "Matte finish for sophisticated, non-reflective look",
+        "Wood-specific primers and sealers",
+        "Cabinet refinishing and restoration",
+        "Furniture painting and restoration",
+        "Door and trim painting services"
       ],
-      filters: ['all', 'residential', 'specialty']
     }
   ];
 
-  const filteredServices = services?.filter(service => 
-    activeFilter === 'all' || service?.filters?.includes(activeFilter)
-  );
-
-  const handleFilterChange = (filter) => {
-    setActiveFilter(filter);
-  };
 
   return (
     <>
@@ -121,17 +87,11 @@ const ServicesOverview = () => {
         {/* Hero Section */}
         <ServiceHero />
         
-        {/* Service Filter */}
-        <ServiceFilter 
-          onFilterChange={handleFilterChange}
-          activeFilter={activeFilter}
-        />
-        
         {/* Services Grid */}
         <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 lg:px-8">
             <div className="space-y-20">
-              {filteredServices?.map((service, index) => (
+              {services?.map((service, index) => (
                 <ServiceCard
                   key={service?.id}
                   service={service}
@@ -139,68 +99,8 @@ const ServicesOverview = () => {
                 />
               ))}
             </div>
-            
-            {filteredServices?.length === 0 && (
-              <div className="text-center py-16">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Icon name="Search" size={24} className="text-text-secondary" />
-                </div>
-                <h3 className="text-xl font-semibold text-text-primary mb-2">
-                  No services found
-                </h3>
-                <p className="text-text-secondary">
-                  Try adjusting your filter or search terms to find what you're looking for.
-                </p>
-              </div>
-            )}
           </div>
         </section>
-        
-        {/* Process Section */}
-        <ProcessSection />
-        
-        {/* Quality Guarantee */}
-        <QualityGuarantee />
-        
-        {/* Final CTA Section */}
-        <section className="py-20 bg-gradient-to-br from-primary to-brand-orange text-white">
-          <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center">
-            <h2 className="text-3xl lg:text-5xl font-bold mb-6">
-              Ready to Transform Your Space?
-            </h2>
-            <p className="text-xl mb-8 opacity-90">
-              Get a free consultation and detailed quote for your painting project. Our experts are ready to bring your vision to life.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center space-x-2">
-                <Icon name="Calendar" size={20} />
-                <span>Schedule Free Consultation</span>
-              </button>
-              
-              <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-all duration-300 flex items-center justify-center space-x-2">
-                <Icon name="Phone" size={20} />
-                <span>Call (555) 123-4567</span>
-              </button>
-            </div>
-            
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-sm opacity-80">
-              <div className="flex items-center space-x-2">
-                <Icon name="CheckCircle" size={16} />
-                <span>Free Consultation</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Icon name="Shield" size={16} />
-                <span>5-Year Warranty</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Icon name="Clock" size={16} />
-                <span>On-Time Guarantee</span>
-              </div>
-            </div>
-          </div>
-        </section>
-        
         {/* Footer */}
         <Footer />
       </div>

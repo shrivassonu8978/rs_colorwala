@@ -30,9 +30,9 @@ const Footer = () => {
   ];
 
   const contactInfo = [
-    { icon: 'Phone', text: '(555) 123-4567', href: 'tel:+15551234567' },
-    { icon: 'Mail', text: 'info@rscolorwala.com', href: 'mailto:info@rscolorwala.com' },
-    { icon: 'MapPin', text: '123 Main Street, Westfield, NJ 07090', href: '#' }
+    { icon: 'Phone', text: '+918799642213', href: 'tel:+918799642213' },
+    { icon: 'Mail', text: 'shrivassonu8978@gmail.com', href: 'mailto:shrivassonu8978@gmail.com'},
+    { icon: 'MapPin', text: 'Hariom Appartment, Gota Ahmedabad, Gujarat, India', href: 'https://maps.google.com/maps?q=Hariom+Appartment,+Gota,+Ahmedabad,+Gujarat,+India' }
   ];
 
   return (
@@ -121,12 +121,19 @@ const Footer = () => {
                 <a
                   key={index}
                   href={contact.href}
+                  target={contact.icon === 'MapPin' ? '_blank' : '_self'}
+                  rel={contact.icon === 'MapPin' ? 'noopener noreferrer' : ''}
                   className="flex items-start space-x-3 text-slate-300 hover:text-white transition-all duration-300 group"
                 >
                   <div className="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center group-hover:bg-primary transition-colors duration-300 flex-shrink-0 mt-1">
                     <Icon name={contact.icon} size={16} />
                   </div>
-                  <span className="text-sm leading-relaxed">{contact.text}</span>
+                  <span className={`text-sm leading-relaxed ${contact.icon === 'MapPin' ? 'hover:underline cursor-pointer' : ''}`}>
+                    {contact.text}
+                  </span>
+                  {contact.icon === 'MapPin' && (
+                    <Icon name="ExternalLink" size={14} className="text-slate-400 group-hover:text-white transition-colors duration-300 mt-1" />
+                  )}
                 </a>
               ))}
             </div>

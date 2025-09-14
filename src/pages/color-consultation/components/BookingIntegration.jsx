@@ -181,55 +181,6 @@ const BookingIntegration = () => {
         </p>
       </div>
       <div className="p-8">
-        {/* Consultation Type Selection */}
-        <div className="mb-8">
-          <h4 className="text-lg font-semibold text-text-primary mb-4 text-center">
-            Choose Your Consultation Type
-          </h4>
-          <div className="grid md:grid-cols-2 gap-6">
-            {consultationTypes?.map((type) => (
-              <div
-                key={type?.id}
-                className={`border-2 rounded-xl p-6 cursor-pointer transition-all duration-300 ${
-                  selectedService === type?.id
-                    ? 'border-primary bg-primary/5 shadow-soft'
-                    : 'border-border hover:border-primary/50 hover:bg-primary/5'
-                }`}
-                onClick={() => setSelectedService(type?.id)}
-              >
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    selectedService === type?.id ? 'bg-primary text-white' : 'bg-muted text-primary'
-                  }`}>
-                    <Icon name={type?.icon} size={24} />
-                  </div>
-                  <div>
-                    <h5 className="font-bold text-text-primary">{type?.name}</h5>
-                    <p className="text-sm text-text-secondary">{type?.duration}</p>
-                  </div>
-                  {selectedService === type?.id && (
-                    <Icon name="Check" size={20} className="text-primary ml-auto" />
-                  )}
-                </div>
-                
-                <div className="mb-4">
-                  <p className="text-lg font-bold text-primary mb-2">{type?.price}</p>
-                  <p className="text-sm text-text-secondary">{type?.description}</p>
-                </div>
-                
-                <div className="space-y-2">
-                  {type?.features?.map((feature, index) => (
-                    <div key={index} className="flex items-start space-x-2">
-                      <Icon name="Check" size={14} className="text-accent mt-0.5 flex-shrink-0" />
-                      <span className="text-xs text-text-secondary">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Booking Form */}
         <form onSubmit={handleSubmit}>
           {/* Progress Indicator */}

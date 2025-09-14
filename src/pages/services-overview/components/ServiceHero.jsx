@@ -34,15 +34,6 @@ const ServiceHero = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button
-                variant="default"
-                size="lg"
-                iconName="Calendar"
-                iconPosition="left"
-                className="shadow-premium hover:shadow-color-primary transition-all duration-300"
-              >
-                Get Free Consultation
-              </Button>
               
               <Button
                 variant="outline"
@@ -51,24 +42,8 @@ const ServiceHero = () => {
                 iconPosition="left"
                 className="hover:bg-primary hover:text-white transition-all duration-300"
               >
-                Call (555) 123-4567
+                Call (+91) 8799642213
               </Button>
-            </div>
-            
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
-              <div className="text-center lg:text-left">
-                <div className="text-2xl font-bold text-primary">500+</div>
-                <div className="text-sm text-text-secondary">Projects Completed</div>
-              </div>
-              <div className="text-center lg:text-left">
-                <div className="text-2xl font-bold text-primary">15+</div>
-                <div className="text-sm text-text-secondary">Years Experience</div>
-              </div>
-              <div className="text-center lg:text-left">
-                <div className="text-2xl font-bold text-primary">98%</div>
-                <div className="text-sm text-text-secondary">Client Satisfaction</div>
-              </div>
             </div>
           </div>
           
@@ -81,31 +56,6 @@ const ServiceHero = () => {
                 className="w-full h-[500px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-            </div>
-            
-            {/* Floating Cards */}
-            <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-premium p-4 border border-border">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
-                  <Icon name="CheckCircle" size={20} className="text-success" />
-                </div>
-                <div>
-                  <div className="font-semibold text-text-primary">Quality Guaranteed</div>
-                  <div className="text-sm text-text-secondary">5-Year Warranty</div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="absolute -top-6 -right-6 bg-white rounded-xl shadow-premium p-4 border border-border">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-brand-orange/10 rounded-lg flex items-center justify-center">
-                  <Icon name="Clock" size={20} className="text-brand-orange" />
-                </div>
-                <div>
-                  <div className="font-semibold text-text-primary">On-Time Delivery</div>
-                  <div className="text-sm text-text-secondary">Every Project</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

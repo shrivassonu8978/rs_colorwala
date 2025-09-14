@@ -7,11 +7,11 @@ import Button from '../../components/ui/Button';
 import ColorPersonalityQuiz from './components/ColorPersonalityQuiz';
 import RoomColorGuide from './components/RoomColorGuide';
 import LightingSimulator from './components/LightingSimulator';
-import ConsultationProcess from './components/ConsultationProcess';
 import ColorTrends from './components/ColorTrends';
 import ColorPsychologyInsights from './components/ColorPsychologyInsights';
 import ClientSuccessStories from './components/ClientSuccessStories';
 import BookingIntegration from './components/BookingIntegration';
+import HomeColorDesign from './components/HomeColorDesign';
 
 const ColorConsultation = () => {
   const [activeSection, setActiveSection] = useState('overview');
@@ -20,12 +20,11 @@ const ColorConsultation = () => {
     { id: 'overview', name: 'Overview', icon: 'Eye' },
     { id: 'quiz', name: 'Color Quiz', icon: 'HelpCircle' },
     { id: 'room-guide', name: 'Room Guide', icon: 'Home' },
+    { id: 'home-design', name: 'Home Color Design', icon: 'Palette' },
     { id: 'lighting', name: 'Lighting Simulator', icon: 'Sun' },
-    { id: 'process', name: 'Our Process', icon: 'ClipboardList' },
     { id: 'trends', name: 'Color Trends', icon: 'TrendingUp' },
     { id: 'psychology', name: 'Color Psychology', icon: 'Brain' },
     { id: 'success-stories', name: 'Success Stories', icon: 'MessageSquare' },
-    { id: 'booking', name: 'Book Consultation', icon: 'Calendar' }
   ];
 
   const consultationBenefits = [
@@ -285,6 +284,22 @@ const ColorConsultation = () => {
           </div>
         </section>
 
+        {/* Home Color Design Section */}
+        <section id="home-design" className="py-16 bg-muted">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-text-primary mb-6">
+                Home Color Design Studio
+              </h2>
+              <p className="text-xl text-text-secondary">
+                Visualize your dream space with our interactive color design tool. 
+                Experiment with different colors and see real-time previews of your home.
+              </p>
+            </div>
+            <HomeColorDesign />
+          </div>
+        </section>
+
         {/* Lighting Simulator Section */}
         <section id="lighting" className="py-16 bg-muted">
           <div className="max-w-6xl mx-auto px-4 lg:px-8">
@@ -298,22 +313,6 @@ const ColorConsultation = () => {
               </p>
             </div>
             <LightingSimulator />
-          </div>
-        </section>
-
-        {/* Consultation Process Section */}
-        <section id="process" className="py-16">
-          <div className="max-w-6xl mx-auto px-4 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-text-primary mb-6">
-                Our Consultation Process
-              </h2>
-              <p className="text-xl text-text-secondary">
-                Our systematic approach ensures you get the perfect colors for your space, 
-                lifestyle, and vision. Every consultation is tailored to your unique needs.
-              </p>
-            </div>
-            <ConsultationProcess />
           </div>
         </section>
 
@@ -364,55 +363,6 @@ const ColorConsultation = () => {
             <ClientSuccessStories />
           </div>
         </section>
-
-        {/* Booking Section */}
-        <section id="booking" className="py-16">
-          <div className="max-w-4xl mx-auto px-4 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-text-primary mb-6">
-                Book Your Color Consultation
-              </h2>
-              <p className="text-xl text-text-secondary">
-                Ready to transform your space? Schedule your personalized color consultation today. 
-                Choose between in-home or virtual options to get expert guidance.
-              </p>
-            </div>
-            <BookingIntegration />
-          </div>
-        </section>
-
-        {/* Footer CTA */}
-        <section className="py-16 bg-gradient-to-r from-primary to-accent">
-          <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
-              Ready to Transform Your Space?
-            </h2>
-            <p className="text-xl text-white/90 mb-8">
-              Join hundreds of satisfied clients who have discovered the power of expert color consultation. 
-              Let us help you create the perfect atmosphere for your lifestyle.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                variant="secondary"
-                size="lg"
-                iconName="Phone"
-                iconPosition="left"
-              >
-                Call (555) 123-4567
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                iconName="MessageSquare"
-                iconPosition="left"
-                className="border-white text-white hover:bg-white hover:text-primary"
-              >
-                Get Free Quote
-              </Button>
-            </div>
-          </div>
-        </section>
-
         {/* Footer */}
         <Footer />
       </div>
